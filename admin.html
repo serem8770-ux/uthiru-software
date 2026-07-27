@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agent CRM Dashboard — Dumboini Rentals</title>
+  <meta name="description" content="Agent and property management dashboard for Uthiru Dumboini Rentals.">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════
+     ADMIN LOGIN VIEW
+════════════════════════════════════════════════════════════════ -->
+<div id="adminLoginView">
+  <div class="auth-page">
+    <div class="auth-left">
+      <div class="auth-left-content">
+        <div class="auth-logo">🏢</div>
+        <h1>Agent <span>CRM</span> Portal</h1>
+        <p>Manage landlords, properties, CRM leads, and all payments from one powerful dashboard.</p>
+        <div class="auth-features" style="margin-top:32px">
+          <div class="auth-feature">
+            <span class="auth-feature-icon">👥</span>
+            <div class="auth-feature-text">
+              <strong>Landlord Management</strong>
+              <span>Onboard, monitor, and charge landlords automatically</span>
+            </div>
+          </div>
+          <div class="auth-feature">
+            <span class="auth-feature-icon">🏠</span>
+            <div class="auth-feature-text">
+              <strong>Property Registry</strong>
+              <span>Full control over all property listings and vacancy status</span>
+            </div>
+          </div>
+          <div class="auth-feature">
+            <span class="auth-feature-icon">💰</span>
+            <div class="auth-feature-text">
+              <strong>Revenue & Payments</strong>
+              <span>Track every payment — joining fees, retainers, failures</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="auth-right">
+      <div class="auth-form-card">
+        <div style="text-align:center;margin-bottom:28px">
+          <div style="font-size:40px;margin-bottom:12px">🔐</div>
+          <h2 class="auth-title">Agent Login</h2>
+          <p class="auth-subtitle">Sign in to access the CRM dashboard</p>
+        </div>
+        <form onsubmit="handleAdminLogin(event)">
+          <div class="form-group">
+            <label>Username</label>
+            <input type="text" id="adminUser" class="form-input" placeholder="admin" required>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="adminPass" class="form-input" placeholder="Password" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full" id="adminLoginBtn">Sign In to Dashboard</button>
+        </form>
+        <div style="margin-top:16px;padding:12px;background:var(--bg3);border-radius:var(--r-sm);font-size:11px;color:var(--text2)">
+          <strong style="color:var(--text)">Default credentials:</strong><br>
+          Username: <code style="color:var(--green)">admin</code> · Password: <code style="color:var(--green)">admin123</code>
+        </div>
+        <p style="text-align:center;margin-top:20px">
+          <a href="index.html" style="font-size:12px;color:var(--text2)">← Back to listings</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     ADMIN DASHBOARD VIEW
+════════════════════════════════════════════════════════════════ -->
+<div id="adminDashView" class="hidden">
+  <div class="app-shell">
+
+    <!-- ── SIDEBAR ─────────────────────────────────────── -->
+    <aside class="sidebar" id="adminSidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">🏢</div>
+        <div class="brand-text">
+          Dumboini Rentals
+          <small>Agent CRM Dashboard</small>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Main</div>
+        <button class="nav-item active" onclick="showSection('overview')" id="sideOverview">
+          <span class="nav-icon">📊</span> Overview
+        </button>
+        <button class="nav-item" onclick="showSection('landlords')" id="sideLandlords">
+          <span class="nav-icon">👥</span> Landlords
+          <span class="nav-badge" id="badgeLandlords">0</span>
+        </button>
+        <button class="nav-item" onclick="showSection('properties')" id="sideProperties">
+          <span class="nav-icon">🏠</span> Properties
+        </button>
+
+        <div class="nav-section-label">CRM</div>
+        <button class="nav-item" onclick="showSection('leads')" id="sideLeads">
+          <span class="nav-icon">💬</span> Leads
+          <span class="nav-badge" id="badgeLeads" style="background:var(--warning)">0</span>
+        </button>
+        <button class="nav-item" onclick="showSection('payments')" id="sidePayments">
+          <span class="nav-icon">💳</span> Payments
+        </button>
+
+        <div class="nav-section-label">Tools</div>
+        <a href="index.html" class="nav-item" style="text-decoration:none">
+          <span class="nav-icon">🌐</span> Public Listings
+        </a>
+        <a href="landlord.html" class="nav-item" style="text-decoration:none">
+          <span class="nav-icon">🏠</span> Landlord Portal
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="user-avatar">A</div>
+          <div class="user-info">
+            <div class="user-name">Administrator</div>
+            <div class="user-role">Agent</div>
+          </div>
+        </div>
+        <button class="btn-logout" onclick="Auth.logout('admin.html')">⏻ Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- ── MAIN CONTENT ───────────────────────────────── -->
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="hamburger" onclick="document.getElementById('adminSidebar').classList.toggle('open')">☰</button>
+          <div>
+            <div class="topbar-title" id="adminPageTitle">Dashboard Overview</div>
+            <div class="topbar-subtitle" id="adminPageSub">Uthiru Dumboini Rentals Agent</div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="btn btn-secondary btn-sm" onclick="checkRetainers()" title="Scan all landlords for overdue retainers">
+            🔄 Check Retainers
+          </button>
+          <button class="btn btn-primary btn-sm" onclick="showSection('landlords');setTimeout(openAddLandlordModal,100)">
+            + Add Landlord
+          </button>
+        </div>
+      </header>
+
+      <div class="content">
+
+        <!-- ══ OVERVIEW SECTION ════════════════════════════ -->
+        <div id="sec-overview" class="section-page active">
+
+          <!-- Stats Row -->
+          <div class="stats-grid stagger" id="adminStats">
+            <!-- filled by JS -->
+          </div>
+
+          <!-- Revenue + Quick Status -->
+          <div class="overview-grid">
+
+            <!-- Revenue Chart -->
+            <div class="card card-pad">
+              <div class="section-header">
+                <h3>Revenue Breakdown</h3>
+                <span id="revTotal" style="font-family:var(--ff-h);font-size:18px;font-weight:800;color:var(--green)">—</span>
+              </div>
+              <div style="display:flex;gap:16px;margin-bottom:16px;flex-wrap:wrap">
+                <div style="font-size:12px;color:var(--text2)">Joining Fees: <strong id="revJoin" style="color:var(--gold)">—</strong></div>
+                <div style="font-size:12px;color:var(--text2)">Retainers: <strong id="revRetain" style="color:var(--green)">—</strong></div>
+                <div style="font-size:12px;color:var(--text2)">This Month: <strong id="revMonth" style="color:var(--info)">—</strong></div>
+              </div>
+              <div class="revenue-bars" id="revenueBars"><!-- filled by JS --></div>
+            </div>
+
+            <!-- Activity Feed -->
+            <div class="card card-pad">
+              <h3 style="margin-bottom:14px">Recent Activity</h3>
+              <div id="activityFeed"><!-- filled by JS --></div>
+            </div>
+
+          </div>
+
+          <!-- Landlord Status Summary -->
+          <div class="card" style="margin-top:20px">
+            <div class="section-header" style="padding:16px 20px 0">
+              <h3>Landlord Status Summary</h3>
+              <button class="btn btn-secondary btn-sm" onclick="showSection('landlords')">View All →</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Name</th><th>Phone</th><th>Status</th><th>Props</th><th>Next Retainer</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="ovLandlordsTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ LANDLORDS SECTION ═══════════════════════════ -->
+        <div id="sec-landlords" class="section-page">
+          <div class="section-header">
+            <div>
+              <h2>Landlord Management</h2>
+              <div class="counter-pills" style="margin-top:10px" id="landlordCounters"></div>
+            </div>
+            <div class="actions">
+              <input type="text" id="landlordSearch" class="form-input" style="width:220px"
+                placeholder="🔍 Search landlords…" oninput="renderLandlordsTable()">
+              <button class="btn btn-primary" onclick="openAddLandlordModal()">+ Add Landlord</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Landlord</th><th>Email</th><th>Status</th><th>Props</th><th>Next Retainer</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="landlordsTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ PROPERTIES SECTION ══════════════════════════ -->
+        <div id="sec-properties" class="section-page">
+          <div class="section-header">
+            <div>
+              <h2>All Properties</h2>
+            </div>
+            <div class="actions">
+              <select id="propFilter" class="filter-select" onchange="renderPropsTable()">
+                <option value="all">All Types</option>
+                <option value="bedsitter">Bedsitter</option>
+                <option value="1br">1 Bedroom</option>
+                <option value="2br">2 Bedroom</option>
+                <option value="3br">3 Bedroom</option>
+                <option value="shop">Shop</option>
+              </select>
+              <select id="propStatusFilter" class="filter-select" onchange="renderPropsTable()">
+                <option value="all">All Status</option>
+                <option value="vacant">Vacant</option>
+                <option value="occupied">Occupied</option>
+              </select>
+            </div>
+          </div>
+          <div class="card">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Property</th><th>Type</th><th>Location</th><th>Price/mo</th><th>Status</th><th>Landlord</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="adminPropsTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ LEADS / CRM SECTION ════════════════════════ -->
+        <div id="sec-leads" class="section-page">
+          <div class="section-header">
+            <h2>CRM — Tenant Leads</h2>
+            <div class="actions">
+              <select id="leadStatusFilter" class="filter-select" onchange="renderLeadsTable()">
+                <option value="all">All Status</option>
+                <option value="new">New</option>
+                <option value="contacted">Contacted</option>
+                <option value="viewing">Viewing</option>
+                <option value="closed">Closed</option>
+                <option value="lost">Lost</option>
+              </select>
+            </div>
+          </div>
+          <div class="card">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Tenant</th><th>Property</th><th>Message</th><th>Status</th><th>Notes</th><th>Date</th><th>Del</th></tr>
+                </thead>
+                <tbody id="leadsTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ PAYMENTS SECTION ════════════════════════════ -->
+        <div id="sec-payments" class="section-page">
+          <div class="section-header">
+            <h2>Payment Log</h2>
+            <div class="actions">
+              <select id="payTypeFilter" class="filter-select" onchange="renderPaymentsTable()">
+                <option value="all">All Types</option>
+                <option value="joining_fee">Joining Fees</option>
+                <option value="retainer">Retainers</option>
+              </select>
+              <select id="payStatusFilter" class="filter-select" onchange="renderPaymentsTable()">
+                <option value="all">All Status</option>
+                <option value="success">Successful</option>
+                <option value="failed">Failed</option>
+              </select>
+              <button class="btn btn-primary btn-sm" onclick="openChargeAllModal()">
+                💳 Charge All Due
+              </button>
+            </div>
+          </div>
+
+          <!-- Revenue summary pills -->
+          <div class="counter-pills" id="paymentSummaryPills" style="margin-bottom:16px"></div>
+
+          <div class="card">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Landlord</th><th>Type</th><th>Amount</th><th>Status</th><th>M-Pesa Code</th><th>Date</th></tr>
+                </thead>
+                <tbody id="paymentsTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /content -->
+    </main>
+  </div>
+</div>
+
+<!-- ── ADD LANDLORD MODAL ─────────────────────────────────── -->
+<div class="modal-overlay" id="addLandlordModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="landlordModalTitle">+ Add Landlord</h2>
+      <button class="modal-close" onclick="closeAddLandlordModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="landlordForm" onsubmit="saveLandlord(event)">
+        <input type="hidden" id="llId">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" id="llName" class="form-input" placeholder="e.g. James Mwangi" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input type="tel" id="llPhone" class="form-input" placeholder="07XXXXXXXX" required>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="llEmail" class="form-input" placeholder="email@example.com">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Notes</label>
+          <textarea id="llNotes" class="form-textarea" placeholder="Internal notes about this landlord…"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Status</label>
+          <select id="llStatus" class="form-select">
+            <option value="active">Active</option>
+            <option value="overdue">Overdue</option>
+            <option value="suspended">Suspended</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:12px;justify-content:flex-end">
+          <button type="button" class="btn btn-secondary" onclick="closeAddLandlordModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveLandlordBtn">Save Landlord</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ── CHARGE ALL MODAL ───────────────────────────────────── -->
+<div class="modal-overlay" id="chargeAllModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>💳 Charge All Due Retainers</h2>
+      <button class="modal-close" onclick="document.getElementById('chargeAllModal').classList.remove('active')">✕</button>
+    </div>
+    <div class="modal-body" id="chargeAllBody">
+      <!-- filled dynamically -->
+    </div>
+  </div>
+</div>
+
+<!-- ── SCRIPTS ──────────────────────────────────────────────── -->
+<script src="js/app.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/payments.js"></script>
+<script src="js/listings.js"></script>
+<script src="js/crm.js"></script>
+<script>
+  // ── Startup ─────────────────────────────────────────────
+  window.addEventListener('DOMContentLoaded', () => {
+    if (Auth.isAdminLoggedIn()) {
+      showAdminDash();
+    } else {
+      document.getElementById('adminLoginView').classList.remove('hidden');
+    }
+  });
+
+  async function handleAdminLogin(e) {
+    e.preventDefault();
+    const btn = document.getElementById('adminLoginBtn');
+    btn.classList.add('btn-loading'); btn.textContent = 'Signing in…';
+
+    const res = Auth.loginAdmin(
+      document.getElementById('adminUser').value,
+      document.getElementById('adminPass').value
+    );
+
+    await new Promise(r => setTimeout(r, 700));
+    btn.classList.remove('btn-loading'); btn.textContent = 'Sign In to Dashboard';
+
+    if (!res.success) { Utils.showToast(res.error, 'error'); return; }
+    showAdminDash();
+  }
+
+  function showAdminDash() {
+    document.getElementById('adminLoginView').classList.add('hidden');
+    document.getElementById('adminDashView').classList.remove('hidden');
+    loadAllData();
+  }
+
+  // ── Navigation ───────────────────────────────────────────
+  const SECTIONS = ['overview','landlords','properties','leads','payments'];
+  const TITLES   = {
+    overview:   ['Dashboard Overview',    'Real-time stats and activity'],
+    landlords:  ['Landlord Management',   'All registered landlords'],
+    properties: ['Property Registry',     'All listed properties'],
+    leads:      ['CRM — Tenant Leads',    'Inquiries and follow-ups'],
+    payments:   ['Payment Log',           'All transactions']
+  };
+
+  function showSection(section) {
+    SECTIONS.forEach(s => {
+      document.getElementById(`sec-${s}`).classList.remove('active');
+      const el = document.getElementById(`side${s.charAt(0).toUpperCase()+s.slice(1)}`);
+      if (el) el.classList.remove('active');
+    });
+    document.getElementById(`sec-${section}`).classList.add('active');
+    const el = document.getElementById(`side${section.charAt(0).toUpperCase()+section.slice(1)}`);
+    if (el) el.classList.add('active');
+
+    const [title, sub] = TITLES[section] || [section, ''];
+    document.getElementById('adminPageTitle').textContent = title;
+    document.getElementById('adminPageSub').textContent   = sub;
+
+    // Lazy-load section data
+    if (section === 'landlords')  renderLandlordsTable();
+    if (section === 'properties') renderPropsTable();
+    if (section === 'leads')      renderLeadsTable();
+    if (section === 'payments')   renderPaymentsTable();
+
+    document.getElementById('adminSidebar').classList.remove('open');
+  }
+
+  // ── Load All Data ────────────────────────────────────────
+  function loadAllData() {
+    renderOverview();
+    updateBadges();
+  }
+
+  function updateBadges() {
+    const stats = Stats.getSummary();
+    document.getElementById('badgeLandlords').textContent = stats.overdueLandlords || '';
+    document.getElementById('badgeLandlords').style.display = stats.overdueLandlords ? 'flex' : 'none';
+    document.getElementById('badgeLeads').textContent = stats.newLeads || '';
+    document.getElementById('badgeLeads').style.display = stats.newLeads ? 'flex' : 'none';
+  }
+
+  // ── OVERVIEW ─────────────────────────────────────────────
+  function renderOverview() {
+    const s = Stats.getSummary();
+
+    document.getElementById('adminStats').innerHTML = `
+      <div class="stat-card stagger" style="--stat-color:var(--green)">
+        <div class="stat-icon">🏠</div>
+        <div class="stat-value">${s.vacantProperties}</div>
+        <div class="stat-label">Vacant Units</div>
+      </div>
+      <div class="stat-card" style="--stat-color:var(--info)">
+        <div class="stat-icon">👥</div>
+        <div class="stat-value">${s.totalLandlords}</div>
+        <div class="stat-label">Total Landlords</div>
+      </div>
+      <div class="stat-card" style="--stat-color:var(--warning)">
+        <div class="stat-icon">⚠️</div>
+        <div class="stat-value">${s.overdueLandlords}</div>
+        <div class="stat-label">Overdue Retainers</div>
+      </div>
+      <div class="stat-card" style="--stat-color:var(--gold)">
+        <div class="stat-icon">💰</div>
+        <div class="stat-value" style="font-size:22px">${Utils.formatCurrency(s.totalRevenue)}</div>
+        <div class="stat-label">Total Revenue</div>
+      </div>
+      <div class="stat-card" style="--stat-color:var(--purple)">
+        <div class="stat-icon">💬</div>
+        <div class="stat-value">${s.newLeads}</div>
+        <div class="stat-label">New Leads</div>
+      </div>
+      <div class="stat-card" style="--stat-color:var(--teal)">
+        <div class="stat-icon">📊</div>
+        <div class="stat-value" style="font-size:22px">${Utils.formatCurrency(s.monthlyRevenue)}</div>
+        <div class="stat-label">This Month Revenue</div>
+      </div>`;
+
+    // Revenue breakdown
+    const rev = Payments.getRevenueBreakdown();
+    document.getElementById('revTotal').textContent  = Utils.formatCurrency(rev.total);
+    document.getElementById('revJoin').textContent   = Utils.formatCurrency(rev.joiningFees);
+    document.getElementById('revRetain').textContent = Utils.formatCurrency(rev.retainers);
+    document.getElementById('revMonth').textContent  = Utils.formatCurrency(s.monthlyRevenue);
+
+    // Revenue bars chart
+    const byMonth = Payments.getRevenueByMonth();
+    const months  = Object.keys(byMonth).sort().slice(-6);
+    const maxVal  = Math.max(...months.map(m => byMonth[m]), 1);
+    document.getElementById('revenueBars').innerHTML = months.length === 0
+      ? `<p style="color:var(--text2);font-size:13px">No revenue data yet</p>`
+      : months.map(m => {
+        const val  = byMonth[m];
+        const pct  = Math.round((val / maxVal) * 100);
+        const [yr, mo] = m.split('-');
+        const label = new Date(parseInt(yr), parseInt(mo)-1, 1).toLocaleDateString('en-KE', { month:'short' });
+        return `<div class="revenue-bar-wrap">
+          <div class="revenue-bar" style="height:${pct}%" data-amount="${Utils.formatCurrency(val)}"></div>
+          <div class="revenue-bar-label">${label}</div>
+        </div>`;
+      }).join('');
+
+    // Activity feed — last 6 payments
+    const recentPays = DB.getPayments().slice(0, 6);
+    document.getElementById('activityFeed').innerHTML = recentPays.length === 0
+      ? `<p style="color:var(--text2);font-size:13px">No recent activity</p>`
+      : recentPays.map(p => `
+        <div class="overview-list-item">
+          <div class="oli-icon">${p.status==='success' ? '✅' : '❌'}</div>
+          <div class="oli-info">
+            <div class="oli-title">${Utils.sanitize(p.landlordName)}</div>
+            <div class="oli-sub">${p.type === 'joining_fee' ? 'Joining Fee' : 'Monthly Retainer'} · ${Utils.timeAgo(p.date)}</div>
+          </div>
+          <div class="oli-val">${p.status==='success' ? Utils.formatCurrency(p.amount) : '<span style="color:var(--danger)">Failed</span>'}</div>
+        </div>`).join('');
+
+    // Overview landlords table (top 5)
+    const landlords = DB.getLandlords().slice(0, 5);
+    document.getElementById('ovLandlordsTable').innerHTML =
+      landlords.map(CRM.renderLandlordRow.bind(CRM)).join('') ||
+      `<tr><td colspan="6" style="text-align:center;color:var(--text2);padding:24px">No landlords registered yet</td></tr>`;
+  }
+
+  // ── LANDLORDS TABLE ──────────────────────────────────────
+  function renderLandlordsTable() {
+    const q = (document.getElementById('landlordSearch')?.value || '').toLowerCase();
+    const landlords = DB.getLandlords().filter(l =>
+      !q ||
+      l.name.toLowerCase().includes(q) ||
+      l.phone.toLowerCase().includes(q) ||
+      (l.email||'').toLowerCase().includes(q)
+    );
+
+    const statusCounts = {
+      active:    landlords.filter(l => l.status === 'active').length,
+      overdue:   landlords.filter(l => l.status === 'overdue').length,
+      suspended: landlords.filter(l => l.status === 'suspended').length
+    };
+
+    document.getElementById('landlordCounters').innerHTML = `
+      <div class="counter-pill"><strong>${landlords.length}</strong> Total</div>
+      <div class="counter-pill"><strong>${statusCounts.active}</strong> Active</div>
+      <div class="counter-pill warning"><strong>${statusCounts.overdue}</strong> Overdue</div>
+      <div class="counter-pill danger"><strong>${statusCounts.suspended}</strong> Suspended</div>`;
+
+    document.getElementById('landlordsTable').innerHTML =
+      landlords.map(CRM.renderLandlordRow.bind(CRM)).join('') ||
+      `<tr><td colspan="6" style="text-align:center;padding:40px">
+         <div style="font-size:32px;margin-bottom:8px">👥</div>
+         <div style="color:var(--text2)">No landlords found</div>
+       </td></tr>`;
+  }
+
+  // ── PROPERTIES TABLE ─────────────────────────────────────
+  function renderPropsTable() {
+    const typeF   = document.getElementById('propFilter')?.value || 'all';
+    const statusF = document.getElementById('propStatusFilter')?.value || 'all';
+
+    let props = DB.getProperties();
+    if (typeF   !== 'all') props = props.filter(p => p.type   === typeF);
+    if (statusF !== 'all') props = props.filter(p => p.status === statusF);
+
+    document.getElementById('adminPropsTable').innerHTML =
+      props.map(Listings.renderAdminRow.bind(Listings)).join('') ||
+      `<tr><td colspan="7" style="text-align:center;padding:40px;color:var(--text2)">No properties found</td></tr>`;
+  }
+
+  // ── LEADS TABLE ──────────────────────────────────────────
+  function renderLeadsTable() {
+    const statusF = document.getElementById('leadStatusFilter')?.value || 'all';
+    let leads = DB.getLeads();
+    if (statusF !== 'all') leads = leads.filter(l => l.status === statusF);
+
+    document.getElementById('leadsTable').innerHTML =
+      leads.map(CRM.renderLeadRow.bind(CRM)).join('') ||
+      `<tr><td colspan="7" style="text-align:center;padding:40px">
+        <div style="font-size:32px;margin-bottom:8px">💬</div>
+        <div style="color:var(--text2)">No leads yet — they appear when tenants inquire from the listings page</div>
+       </td></tr>`;
+  }
+
+  // ── PAYMENTS TABLE ───────────────────────────────────────
+  function renderPaymentsTable() {
+    const typeF   = document.getElementById('payTypeFilter')?.value || 'all';
+    const statusF = document.getElementById('payStatusFilter')?.value || 'all';
+
+    let pays = DB.getPayments();
+    if (typeF   !== 'all') pays = pays.filter(p => p.type   === typeF);
+    if (statusF !== 'all') pays = pays.filter(p => p.status === statusF);
+
+    const totalShown = pays.filter(p => p.status === 'success').reduce((s,p) => s+p.amount, 0);
+    document.getElementById('paymentSummaryPills').innerHTML = `
+      <div class="counter-pill"><strong>${pays.length}</strong> Transactions</div>
+      <div class="counter-pill"><strong>${pays.filter(p=>p.status==='success').length}</strong> Successful</div>
+      <div class="counter-pill danger"><strong>${pays.filter(p=>p.status==='failed').length}</strong> Failed</div>
+      <div class="counter-pill"><strong>${Utils.formatCurrency(totalShown)}</strong> Shown total</div>`;
+
+    document.getElementById('paymentsTable').innerHTML =
+      pays.map(CRM.renderPaymentRow.bind(CRM)).join('') ||
+      `<tr><td colspan="6" style="text-align:center;padding:40px;color:var(--text2)">No payments yet</td></tr>`;
+  }
+
+  // ── CRM ACTIONS ──────────────────────────────────────────
+  function crmChangeStatus(leadId, status) {
+    CRM.updateStatus(leadId, status);
+    updateBadges();
+  }
+
+  function crmSaveNotes(leadId, notes) {
+    CRM.updateNotes(leadId, notes);
+  }
+
+  function crmDeleteLead(leadId) {
+    if (!confirm('Delete this lead?')) return;
+    CRM.deleteLead(leadId);
+    renderLeadsTable();
+    updateBadges();
+    Utils.showToast('Lead deleted.', 'info');
+  }
+
+  // ── LANDLORD ACTIONS ─────────────────────────────────────
+  let editingLandlordId = null;
+
+  function openAddLandlordModal() {
+    editingLandlordId = null;
+    document.getElementById('landlordModalTitle').textContent = '+ Add Landlord';
+    document.getElementById('landlordForm').reset();
+    document.getElementById('llId').value = '';
+    document.getElementById('addLandlordModal').classList.add('active');
+  }
+
+  function adminEditLandlord(landlordId) {
+    editingLandlordId = landlordId;
+    const l = DB.getLandlord(landlordId);
+    if (!l) return;
+    document.getElementById('landlordModalTitle').textContent = '✏ Edit Landlord';
+    document.getElementById('llId').value     = l.id;
+    document.getElementById('llName').value   = l.name;
+    document.getElementById('llPhone').value  = l.phone;
+    document.getElementById('llEmail').value  = l.email || '';
+    document.getElementById('llNotes').value  = l.notes || '';
+    document.getElementById('llStatus').value = l.status;
+    document.getElementById('addLandlordModal').classList.add('active');
+  }
+
+  function closeAddLandlordModal() {
+    document.getElementById('addLandlordModal').classList.remove('active');
+    editingLandlordId = null;
+  }
+
+  async function saveLandlord(e) {
+    e.preventDefault();
+    const btn = document.getElementById('saveLandlordBtn');
+    btn.classList.add('btn-loading'); btn.textContent = 'Saving…';
+
+    await new Promise(r => setTimeout(r, 500));
+
+    if (editingLandlordId) {
+      const l = DB.getLandlord(editingLandlordId);
+      DB.saveLandlord({
+        ...l,
+        name:   document.getElementById('llName').value.trim(),
+        phone:  document.getElementById('llPhone').value.trim(),
+        email:  document.getElementById('llEmail').value.trim(),
+        notes:  document.getElementById('llNotes').value.trim(),
+        status: document.getElementById('llStatus').value
+      });
+      Utils.showToast('Landlord updated!', 'success');
+    } else {
+      // Admin manually adding a landlord (already paid offline)
+      const newLL = {
+        id: Utils.uuid(),
+        name:              document.getElementById('llName').value.trim(),
+        phone:             document.getElementById('llPhone').value.trim(),
+        email:             document.getElementById('llEmail').value.trim(),
+        password:          btoa('temp1234'),
+        status:            document.getElementById('llStatus').value,
+        joinDate:          new Date().toISOString(),
+        lastRetainerDate:  new Date().toISOString(),
+        nextRetainerDate:  Utils.addMonths(new Date().toISOString(), 1),
+        joiningFeePaid:    true,
+        notes:             document.getElementById('llNotes').value.trim()
+      };
+      DB.saveLandlord(newLL);
+
+      // Log joining fee as manually received
+      DB.savePayment({
+        id: Utils.uuid(),
+        landlordId: newLL.id, landlordName: newLL.name,
+        type: 'joining_fee', amount: CONFIG.JOINING_FEE,
+        status: 'success', mpesaCode: 'MANUAL-' + Utils.generateMpesaCode().slice(0,6),
+        date: new Date().toISOString(),
+        description: 'Joining fee collected by agent (manual entry)'
+      });
+
+      Utils.showToast('Landlord added successfully!', 'success');
+    }
+
+    btn.classList.remove('btn-loading'); btn.textContent = 'Save Landlord';
+    closeAddLandlordModal();
+    renderLandlordsTable();
+    loadAllData();
+  }
+
+  function adminDeleteLandlord(landlordId) {
+    const l = DB.getLandlord(landlordId);
+    if (!l) return;
+    if (!confirm(`Delete landlord "${l.name}" and all their properties? This cannot be undone.`)) return;
+    DB.deleteLandlord(landlordId);
+    renderLandlordsTable();
+    loadAllData();
+    Utils.showToast(`${l.name} removed.`, 'info');
+  }
+
+  // ── PROPERTY ADMIN ACTIONS ───────────────────────────────
+  function adminToggleProp(propId) {
+    const res = Listings.toggleStatus(propId);
+    if (res.success) {
+      renderPropsTable();
+      renderOverview();
+      Utils.showToast(`Property marked as ${res.property.status}`, 'success');
+    }
+  }
+
+  function adminEditProp(propId) {
+    Utils.showToast('To edit this property, the landlord must do so from their portal.', 'info');
+  }
+
+  function adminDeleteProp(propId) {
+    if (!confirm('Delete this property listing?')) return;
+    Listings.delete(propId);
+    renderPropsTable();
+    renderOverview();
+    Utils.showToast('Property deleted.', 'info');
+  }
+
+  // ── RETAINER CHARGE ──────────────────────────────────────
+  async function adminChargeRetainer(landlordId) {
+    const l = DB.getLandlord(landlordId);
+    if (!l) return;
+    if (!confirm(`Send M-Pesa retainer request to ${l.name} (${l.phone})?`)) return;
+
+    Utils.showToast(`Sending M-Pesa request to ${l.phone}…`, 'info');
+    const res = await Payments.processRetainer(landlordId);
+
+    if (res.success) {
+      Utils.showToast(`✅ Retainer collected from ${l.name} — Code: ${res.mpesaCode}`, 'success');
+    } else {
+      Utils.showToast(`❌ Payment failed for ${l.name}: ${res.message}`, 'error');
+    }
+
+    renderLandlordsTable();
+    renderPaymentsTable();
+    loadAllData();
+  }
+
+  // ── CHECK RETAINERS ──────────────────────────────────────
+  function checkRetainers() {
+    const count = Payments.checkOverdueRetainers();
+    loadAllData();
+    renderLandlordsTable();
+    Utils.showToast(
+      count > 0 ? `⚠️ ${count} landlord(s) updated to overdue/suspended.` : '✅ All retainers are current.',
+      count > 0 ? 'warning' : 'success'
+    );
+  }
+
+  // ── CHARGE ALL DUE ───────────────────────────────────────
+  async function openChargeAllModal() {
+    const now = new Date();
+    const due = DB.getLandlords().filter(l =>
+      l.joiningFeePaid && l.status !== 'pending_payment' &&
+      l.nextRetainerDate && new Date(l.nextRetainerDate) <= now
+    );
+
+    const body = document.getElementById('chargeAllBody');
+    const modal = document.getElementById('chargeAllModal');
+
+    if (due.length === 0) {
+      body.innerHTML = `<div class="empty-state"><div class="empty-icon">✅</div>
+        <h3>All caught up!</h3><p>No retainers are currently due.</p></div>`;
+      modal.classList.add('active');
+      return;
+    }
+
+    body.innerHTML = `
+      <p style="margin-bottom:16px;color:var(--text2)">
+        The following <strong style="color:var(--text)">${due.length} landlord(s)</strong>
+        have retainers due. M-Pesa requests will be sent to each:
+      </p>
+      <div style="margin-bottom:20px">
+        ${due.map(l => `
+          <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)">
+            <div style="flex:1"><strong>${Utils.sanitize(l.name)}</strong><br>
+              <span style="font-size:12px;color:var(--text2)">${l.phone}</span></div>
+            <strong style="color:var(--green)">${Utils.formatCurrency(CONFIG.MONTHLY_RETAINER)}</strong>
+          </div>`).join('')}
+      </div>
+      <div id="chargeAllResults" style="margin-bottom:16px"></div>
+      <button class="btn btn-primary btn-full" id="chargeAllBtn" onclick="runChargeAll()">
+        💳 Send All M-Pesa Requests
+      </button>`;
+
+    modal.classList.add('active');
+  }
+
+  async function runChargeAll() {
+    const btn = document.getElementById('chargeAllBtn');
+    btn.classList.add('btn-loading'); btn.textContent = 'Processing…';
+    btn.disabled = true;
+
+    const results = await Payments.chargeAllDue();
+
+    const ok   = results.filter(r => r.success);
+    const fail = results.filter(r => !r.success);
+
+    document.getElementById('chargeAllResults').innerHTML = `
+      <div style="padding:14px;background:rgba(0,166,81,0.1);border:1px solid rgba(0,166,81,0.3);border-radius:var(--r-sm);margin-bottom:10px">
+        ✅ <strong>${ok.length} payments successful</strong>
+        ${ok.map(r => `<br><small style="color:var(--text2)">• ${r.landlord}: ${r.mpesaCode}</small>`).join('')}
+      </div>
+      ${fail.length ? `<div style="padding:14px;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);border-radius:var(--r-sm)">
+        ❌ <strong>${fail.length} failed</strong>
+        ${fail.map(r => `<br><small style="color:var(--text2)">• ${r.landlord}</small>`).join('')}
+      </div>` : ''}`;
+
+    btn.classList.remove('btn-loading');
+    btn.textContent = '✓ Done';
+    btn.style.background = 'var(--green-dk)';
+
+    renderPaymentsTable();
+    renderLandlordsTable();
+    loadAllData();
+  }
+
+  // ── Modal overlays ───────────────────────────────────────
+  document.getElementById('addLandlordModal').addEventListener('click', function(e) {
+    if (e.target === this) closeAddLandlordModal();
+  });
+  document.getElementById('chargeAllModal').addEventListener('click', function(e) {
+    if (e.target === this) this.classList.remove('active');
+  });
+</script>
+</body>
+</html>

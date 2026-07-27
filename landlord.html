@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Landlord Portal — Dumboini Rentals</title>
+  <meta name="description" content="Landlord registration and management portal for Uthiru Dumboini Rentals.">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════
+     AUTH VIEW (shown when not logged in)
+════════════════════════════════════════════════════════════════ -->
+<div id="authView">
+  <div class="auth-page">
+
+    <!-- Left Panel -->
+    <div class="auth-left">
+      <div class="auth-left-content">
+        <div class="auth-logo">🏠</div>
+        <h1>Join <span>Dumboini</span> Rentals</h1>
+        <p>List your properties and get quality tenants faster. Trusted by landlords across Uthiru Dumboini.</p>
+        <div class="auth-features">
+          <div class="auth-feature">
+            <span class="auth-feature-icon">📋</span>
+            <div class="auth-feature-text">
+              <strong>Easy Property Listing</strong>
+              <span>Add your vacant units in minutes and reach hundreds of tenants</span>
+            </div>
+          </div>
+          <div class="auth-feature">
+            <span class="auth-feature-icon">💳</span>
+            <div class="auth-feature-text">
+              <strong>M-Pesa Payments</strong>
+              <span>Seamless joining fee & monthly retainer via M-Pesa STK Push</span>
+            </div>
+          </div>
+          <div class="auth-feature">
+            <span class="auth-feature-icon">📊</span>
+            <div class="auth-feature-text">
+              <strong>Your Dashboard</strong>
+              <span>Manage listings, track billing, and monitor your account status</span>
+            </div>
+          </div>
+          <div class="auth-feature">
+            <span class="auth-feature-icon">💰</span>
+            <div class="auth-feature-text">
+              <strong>Affordable Pricing</strong>
+              <span>KSh 2,000 joining fee · KSh 500/month retainer only</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Panel — Auth Forms -->
+    <div class="auth-right">
+      <div class="auth-form-card">
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="tabLogin"    onclick="switchAuthTab('login')">Sign In</button>
+          <button class="auth-tab"        id="tabRegister" onclick="switchAuthTab('register')">Register</button>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <div id="loginPanel">
+          <h2 class="auth-title">Welcome back</h2>
+          <p class="auth-subtitle">Sign in to manage your listings</p>
+          <form onsubmit="handleLogin(event)">
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" id="loginPhone" class="form-input" placeholder="07XXXXXXXX" required>
+            </div>
+            <div class="form-group">
+              <label>Password</label>
+              <input type="password" id="loginPass" class="form-input" placeholder="Your password" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full" id="loginBtn">Sign In</button>
+            <p style="text-align:center;margin-top:14px;font-size:12px;color:var(--text2)">
+              Don't have an account?
+              <a href="#" onclick="switchAuthTab('register')" style="color:var(--green)">Register here</a>
+            </p>
+          </form>
+          <div style="margin-top:20px;padding:12px;background:var(--bg3);border-radius:var(--r-sm);font-size:11px;color:var(--text2)">
+            <strong style="color:var(--text)">Demo credentials:</strong><br>
+            Phone: 0712345678 · Password: pass1234
+          </div>
+        </div>
+
+        <!-- REGISTER FORM -->
+        <div id="registerPanel" class="hidden">
+          <h2 class="auth-title">Create account</h2>
+          <p class="auth-subtitle">Join as a landlord — KSh 2,000 joining fee</p>
+          <form onsubmit="handleRegister(event)">
+            <div class="form-group">
+              <label>Full Name *</label>
+              <input type="text" id="regName" class="form-input" placeholder="e.g. James Mwangi" required>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Phone Number *</label>
+                <input type="tel" id="regPhone" class="form-input" placeholder="07XXXXXXXX" required>
+              </div>
+              <div class="form-group">
+                <label>Email (optional)</label>
+                <input type="email" id="regEmail" class="form-input" placeholder="you@email.com">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Password *</label>
+                <input type="password" id="regPass" class="form-input" placeholder="Min. 6 characters" required>
+              </div>
+              <div class="form-group">
+                <label>Confirm Password *</label>
+                <input type="password" id="regConfirm" class="form-input" placeholder="Repeat password" required>
+              </div>
+            </div>
+            <div style="background:rgba(247,201,72,0.08);border:1px solid rgba(247,201,72,0.25);border-radius:var(--r-sm);padding:12px;margin-bottom:16px;font-size:12px;color:var(--text2)">
+              ⚠️ After registration you will be prompted to pay the <strong style="color:var(--gold)">KSh 2,000 joining fee</strong> via M-Pesa to activate your account.
+            </div>
+            <button type="submit" class="btn btn-primary btn-full" id="registerBtn">Create Account</button>
+            <p style="text-align:center;margin-top:14px;font-size:12px;color:var(--text2)">
+              Already registered?
+              <a href="#" onclick="switchAuthTab('login')" style="color:var(--green)">Sign in</a>
+            </p>
+          </form>
+        </div>
+
+        <p style="margin-top:20px;text-align:center">
+          <a href="index.html" style="font-size:12px;color:var(--text2)">← Back to listings</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     M-PESA PAYMENT MODAL
+════════════════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="mpesaModal">
+  <div class="modal">
+    <div class="modal-body">
+      <div class="mpesa-dialog" id="mpesaContent">
+        <!-- Dynamically filled -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     DASHBOARD VIEW (shown when logged in)
+════════════════════════════════════════════════════════════════ -->
+<div id="dashboardView" class="hidden">
+  <div class="app-shell">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">🏠</div>
+        <div class="brand-text">
+          Dumboini Rentals
+          <small>Landlord Portal</small>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" onclick="showTab('overview')" id="navOverview">
+          <span class="nav-icon">📊</span> Dashboard
+        </button>
+        <button class="nav-item" onclick="showTab('properties')" id="navProperties">
+          <span class="nav-icon">🏠</span> My Properties
+        </button>
+        <button class="nav-item" onclick="showTab('billing')" id="navBilling">
+          <span class="nav-icon">💳</span> Billing
+        </button>
+        <button class="nav-item" onclick="showTab('profile')" id="navProfile">
+          <span class="nav-icon">👤</span> Profile
+        </button>
+        <div class="nav-section-label">Quick Links</div>
+        <a href="index.html" class="nav-item" style="text-decoration:none">
+          <span class="nav-icon">🌐</span> View Listings
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="user-avatar" id="sidebarAvatar">J</div>
+          <div class="user-info">
+            <div class="user-name" id="sidebarName">Loading…</div>
+            <div class="user-role">Landlord</div>
+          </div>
+        </div>
+        <button class="btn-logout" onclick="Auth.logout('index.html')">⏻ Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="hamburger" onclick="toggleSidebar()">☰</button>
+          <div>
+            <div class="topbar-title" id="topbarTitle">Dashboard</div>
+            <div class="topbar-subtitle" id="topbarSub">Welcome back</div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="btn btn-primary btn-sm" onclick="showTab('properties');setTimeout(openAddPropertyModal,100)">
+            + Add Property
+          </button>
+        </div>
+      </header>
+
+      <div class="content">
+
+        <!-- ── OVERVIEW TAB ──────────────────────────────── -->
+        <div id="tabOverview" class="section-page active">
+          <!-- Overdue banner -->
+          <div id="overdueBanner" class="overdue-banner hidden">
+            <span class="overdue-icon">⚠️</span>
+            <div>
+              <strong>Retainer Overdue!</strong>
+              Your monthly retainer payment is overdue. Please pay to keep your listings active.
+            </div>
+            <button class="btn btn-danger btn-sm" style="margin-left:auto" onclick="showTab('billing')">Pay Now</button>
+          </div>
+
+          <div class="stats-grid stagger">
+            <div class="stat-card" style="--stat-color:var(--green)">
+              <div class="stat-icon">🏠</div>
+              <div class="stat-value" id="ovTotalProps">0</div>
+              <div class="stat-label">Total Properties</div>
+            </div>
+            <div class="stat-card" style="--stat-color:#3B82F6">
+              <div class="stat-icon">🟢</div>
+              <div class="stat-value" id="ovVacant">0</div>
+              <div class="stat-label">Vacant Units</div>
+            </div>
+            <div class="stat-card" style="--stat-color:#EF4444">
+              <div class="stat-icon">🔴</div>
+              <div class="stat-value" id="ovOccupied">0</div>
+              <div class="stat-label">Occupied Units</div>
+            </div>
+            <div class="stat-card" style="--stat-color:var(--gold)">
+              <div class="stat-icon">💳</div>
+              <div class="stat-value" id="ovNextDue">—</div>
+              <div class="stat-label">Days to Next Retainer</div>
+            </div>
+          </div>
+
+          <!-- Account Status Card -->
+          <div class="card card-pad" style="margin-bottom:20px">
+            <div class="section-header">
+              <h2>Account Status</h2>
+            </div>
+            <div id="accountStatusContent">Loading…</div>
+          </div>
+
+          <!-- My Properties Summary -->
+          <div class="card" style="margin-bottom:20px">
+            <div class="section-header" style="padding:16px 20px 0">
+              <h2>My Properties</h2>
+              <button class="btn btn-secondary btn-sm" onclick="showTab('properties')">View All →</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Property</th>
+                    <th>Type</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="ovPropsTable"><tr><td colspan="5" style="text-align:center;color:var(--text2);padding:24px">No properties yet</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── PROPERTIES TAB ────────────────────────────── -->
+        <div id="tabProperties" class="section-page">
+          <div class="section-header">
+            <h2>My Properties</h2>
+            <button class="btn btn-primary" onclick="openAddPropertyModal()">+ Add Property</button>
+          </div>
+          <div class="card">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Property</th>
+                    <th>Type</th>
+                    <th>Price/mo</th>
+                    <th>Status</th>
+                    <th>Added</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="propsTable">
+                  <tr><td colspan="6" class="empty-state"><div class="empty-icon">🏠</div>No properties listed yet</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── BILLING TAB ───────────────────────────────── -->
+        <div id="tabBilling" class="section-page">
+          <h2 style="margin-bottom:20px">Billing & Payments</h2>
+
+          <!-- Billing Status -->
+          <div class="billing-status-card" id="billingStatusCard">
+            <div class="billing-icon">💳</div>
+            <div class="billing-info">
+              <div class="billing-status-label">Account Status</div>
+              <div class="billing-status-value" id="billStatusValue">—</div>
+              <div class="billing-next" id="billNextDate">Next retainer: —</div>
+            </div>
+            <div class="billing-amount">
+              <div class="amount">KSh 500</div>
+              <div class="amount-label">Monthly retainer</div>
+              <button class="btn btn-primary btn-sm" style="margin-top:10px" id="payRetainerBtn" onclick="payRetainer()">
+                💳 Pay via M-Pesa
+              </button>
+            </div>
+          </div>
+
+          <!-- Payment History -->
+          <div class="card">
+            <div class="section-header" style="padding:16px 20px 0">
+              <h2>Payment History</h2>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Type</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>M-Pesa Code</th>
+                    <th>Date</th>
+                  </tr>
+                </thead>
+                <tbody id="billTable">
+                  <tr><td colspan="5" style="text-align:center;color:var(--text2);padding:24px">No payment history</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── PROFILE TAB ───────────────────────────────── -->
+        <div id="tabProfile" class="section-page">
+          <h2 style="margin-bottom:20px">My Profile</h2>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:800px">
+            <!-- Profile Info -->
+            <div class="card card-pad">
+              <h3 style="margin-bottom:16px">Account Info</h3>
+              <div id="profileInfo" style="font-size:13px;line-height:2.2;color:var(--text2)">Loading…</div>
+            </div>
+            <!-- Change Password -->
+            <div class="card card-pad">
+              <h3 style="margin-bottom:16px">Change Password</h3>
+              <form onsubmit="changePassword(event)">
+                <div class="form-group">
+                  <label>Current Password</label>
+                  <input type="password" id="cpCurrent" class="form-input" placeholder="Current password" required>
+                </div>
+                <div class="form-group">
+                  <label>New Password</label>
+                  <input type="password" id="cpNew" class="form-input" placeholder="New password (6+ chars)" required>
+                </div>
+                <div class="form-group">
+                  <label>Confirm New Password</label>
+                  <input type="password" id="cpConfirm" class="form-input" placeholder="Repeat new password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Update Password</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /content -->
+    </main>
+  </div><!-- /app-shell -->
+</div><!-- /dashboardView -->
+
+<!-- ── ADD / EDIT PROPERTY MODAL ─────────────────────────── -->
+<div class="modal-overlay" id="propModal">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <h2 id="propModalTitle">Add New Property</h2>
+      <button class="modal-close" onclick="closePropModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="propForm" onsubmit="saveProp(event)">
+        <input type="hidden" id="propId">
+        <div class="form-row">
+          <div class="form-group" style="grid-column:1/-1">
+            <label>Property Title *</label>
+            <input type="text" id="pTitle" class="form-input" placeholder="e.g. Spacious 2 Bedroom Apartment" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Property Type *</label>
+            <select id="pType" class="form-select" required>
+              <option value="">— Select type —</option>
+              <option value="bedsitter">Bedsitter</option>
+              <option value="1br">1 Bedroom</option>
+              <option value="2br">2 Bedroom</option>
+              <option value="3br">3 Bedroom</option>
+              <option value="shop">Shop / Commercial</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Floor</label>
+            <select id="pFloor" class="form-select">
+              <option>Ground Floor</option>
+              <option>1st Floor</option>
+              <option>2nd Floor</option>
+              <option>3rd Floor</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Monthly Rent (KSh) *</label>
+            <input type="number" id="pPrice" class="form-input" placeholder="e.g. 12000" min="500" required>
+          </div>
+          <div class="form-group">
+            <label>Deposit (KSh)</label>
+            <input type="number" id="pDeposit" class="form-input" placeholder="e.g. 24000 (default: 2× rent)" min="0">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Bedrooms</label>
+            <input type="number" id="pBedrooms" class="form-input" placeholder="0 for bedsitter/shop" min="0" max="10" value="0">
+          </div>
+          <div class="form-group">
+            <label>Bathrooms</label>
+            <input type="number" id="pBathrooms" class="form-input" placeholder="1" min="0" max="10" value="1">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Size (sqft, optional)</label>
+            <input type="number" id="pSqft" class="form-input" placeholder="e.g. 450" min="0">
+          </div>
+          <div class="form-group">
+            <label>Furnished?</label>
+            <select id="pFurnished" class="form-select">
+              <option value="false">No — Unfurnished</option>
+              <option value="true">Yes — Furnished</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Location / Address *</label>
+          <input type="text" id="pLocation" class="form-input" placeholder="e.g. Dumboini Phase 2, Near Market" required>
+        </div>
+        <div class="form-group">
+          <label>Contact Phone</label>
+          <input type="tel" id="pContact" class="form-input" placeholder="07XXXXXXXX">
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="pDesc" class="form-textarea" placeholder="Describe the property — space, amenities, surroundings…"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Amenities</label>
+          <div class="checkbox-grid" id="amenitiesGrid"></div>
+        </div>
+        <div style="display:flex;gap:12px;justify-content:flex-end;margin-top:8px">
+          <button type="button" class="btn btn-secondary" onclick="closePropModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="savePropBtn">Save Property</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ── SCRIPTS ──────────────────────────────────────────────── -->
+<script src="js/app.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/payments.js"></script>
+<script src="js/listings.js"></script>
+<script src="js/crm.js"></script>
+<script>
+  let currentLandlord = null;
+  let editingPropId    = null;
+
+  // ── Startup ─────────────────────────────────────────────
+  window.addEventListener('DOMContentLoaded', () => {
+    buildAmenitiesGrid();
+
+    if (Auth.isLandlordLoggedIn()) {
+      currentLandlord = Auth.getCurrentLandlord();
+      if (currentLandlord) showDashboard();
+      else Auth.logout('landlord.html');
+    } else {
+      showAuth();
+    }
+  });
+
+  function showAuth() {
+    document.getElementById('authView').classList.remove('hidden');
+    document.getElementById('dashboardView').classList.add('hidden');
+  }
+
+  function showDashboard() {
+    document.getElementById('authView').classList.add('hidden');
+    document.getElementById('dashboardView').classList.remove('hidden');
+    refreshDashboard();
+  }
+
+  // ── Auth Tabs ────────────────────────────────────────────
+  function switchAuthTab(tab) {
+    document.getElementById('loginPanel').classList.toggle('hidden', tab !== 'login');
+    document.getElementById('registerPanel').classList.toggle('hidden', tab !== 'register');
+    document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
+    document.getElementById('tabRegister').classList.toggle('active', tab === 'register');
+  }
+
+  // ── Login ────────────────────────────────────────────────
+  async function handleLogin(e) {
+    e.preventDefault();
+    const btn = document.getElementById('loginBtn');
+    btn.classList.add('btn-loading'); btn.textContent = 'Signing in…';
+
+    const res = Auth.loginLandlord(
+      document.getElementById('loginPhone').value,
+      document.getElementById('loginPass').value
+    );
+
+    await new Promise(r => setTimeout(r, 600));
+    btn.classList.remove('btn-loading'); btn.textContent = 'Sign In';
+
+    if (!res.success) { Utils.showToast(res.error, 'error'); return; }
+
+    currentLandlord = res.landlord;
+
+    if (res.requiresPayment) {
+      // Need to pay joining fee first
+      Auth._setSession({ type: 'landlord', id: currentLandlord.id });
+      await showMpesaModal('joining_fee', currentLandlord);
+    } else {
+      showDashboard();
+      Utils.showToast(`Welcome back, ${currentLandlord.name.split(' ')[0]}! 👋`, 'success');
+    }
+  }
+
+  // ── Register ─────────────────────────────────────────────
+  async function handleRegister(e) {
+    e.preventDefault();
+    const btn = document.getElementById('registerBtn');
+    btn.classList.add('btn-loading'); btn.textContent = 'Creating account…';
+
+    const res = Auth.registerLandlord({
+      name:            document.getElementById('regName').value,
+      phone:           document.getElementById('regPhone').value,
+      email:           document.getElementById('regEmail').value,
+      password:        document.getElementById('regPass').value,
+      confirmPassword: document.getElementById('regConfirm').value
+    });
+
+    await new Promise(r => setTimeout(r, 600));
+    btn.classList.remove('btn-loading'); btn.textContent = 'Create Account';
+
+    if (!res.success) { Utils.showToast(res.error, 'error'); return; }
+
+    currentLandlord = res.landlord;
+    Auth._setSession({ type: 'landlord', id: currentLandlord.id });
+    Utils.showToast('Account created! Please pay the joining fee to activate.', 'info');
+    await showMpesaModal('joining_fee', currentLandlord);
+  }
+
+  // ── M-Pesa Modal ─────────────────────────────────────────
+  async function showMpesaModal(type, landlord) {
+    const overlay  = document.getElementById('mpesaModal');
+    const content  = document.getElementById('mpesaContent');
+    const amount   = type === 'joining_fee' ? CONFIG.JOINING_FEE : CONFIG.MONTHLY_RETAINER;
+    const label    = type === 'joining_fee' ? 'One-time Joining Fee' : 'Monthly Retainer';
+
+    content.innerHTML = `
+      <div class="mpesa-logo">📱</div>
+      <h2 class="mpesa-title">M-Pesa Payment</h2>
+      <p style="font-size:13px;color:var(--text2);margin-bottom:8px">${label}</p>
+      <div class="mpesa-amount">${Utils.formatCurrency(amount)}</div>
+      <p class="mpesa-phone-hint">An STK push will be sent to<br><strong>${landlord.phone}</strong></p>
+      <button class="btn btn-gold btn-full" onclick="processMpesaPayment('${type}', '${landlord.id}')">
+        💳 Send M-Pesa Request
+      </button>
+      <p style="font-size:11px;color:var(--text3);margin-top:12px">
+        Check your phone for the M-Pesa prompt and enter your PIN
+      </p>`;
+
+    overlay.classList.add('active');
+  }
+
+  async function processMpesaPayment(type, landlordId) {
+    const content = document.getElementById('mpesaContent');
+    const amount  = type === 'joining_fee' ? CONFIG.JOINING_FEE : CONFIG.MONTHLY_RETAINER;
+
+    content.innerHTML = `
+      <div class="mpesa-logo">📱</div>
+      <h2 class="mpesa-title">Processing…</h2>
+      <div class="mpesa-amount">${Utils.formatCurrency(amount)}</div>
+      <div class="mpesa-progress">
+        <div class="spinner"></div>
+        Waiting for M-Pesa confirmation…
+      </div>
+      <p style="font-size:12px;color:var(--text2)">Enter your M-Pesa PIN on your phone</p>`;
+
+    const result = type === 'joining_fee'
+      ? await Payments.processJoiningFee(landlordId)
+      : await Payments.processRetainer(landlordId);
+
+    currentLandlord = DB.getLandlord(landlordId);
+
+    if (result.success) {
+      content.innerHTML = `
+        <div style="font-size:64px;margin-bottom:12px">✅</div>
+        <h2 class="mpesa-title mpesa-success">Payment Successful!</h2>
+        <div class="mpesa-amount">${Utils.formatCurrency(amount)}</div>
+        <p style="font-size:13px;color:var(--text2);margin-bottom:12px">M-Pesa Confirmation Code:</p>
+        <div class="mpesa-code-display">${result.mpesaCode}</div>
+        <button class="btn btn-primary btn-full" style="margin-top:16px" onclick="closeMpesaModal(true)">
+          Continue to Dashboard →
+        </button>`;
+    } else {
+      content.innerHTML = `
+        <div style="font-size:64px;margin-bottom:12px">❌</div>
+        <h2 class="mpesa-title mpesa-fail">Payment Failed</h2>
+        <p style="color:var(--text2);font-size:13px;margin-bottom:20px">${result.message}</p>
+        <button class="btn btn-primary btn-full" onclick="processMpesaPayment('${type}', '${landlordId}')">
+          🔄 Try Again
+        </button>
+        <button class="btn btn-secondary btn-full" style="margin-top:10px" onclick="closeMpesaModal(false)">
+          Cancel
+        </button>`;
+    }
+  }
+
+  function closeMpesaModal(success) {
+    document.getElementById('mpesaModal').classList.remove('active');
+    if (success && currentLandlord?.joiningFeePaid) {
+      showDashboard();
+      Utils.showToast(`Welcome, ${currentLandlord.name.split(' ')[0]}! 🎉 Your account is now active.`, 'success');
+    }
+  }
+
+  // ── Dashboard Refresh ────────────────────────────────────
+  function refreshDashboard() {
+    currentLandlord = DB.getLandlord(currentLandlord.id);
+    if (!currentLandlord) return;
+
+    const props    = DB.getPropertiesByLandlord(currentLandlord.id);
+    const vacant   = props.filter(p => p.status === 'vacant').length;
+    const occupied = props.filter(p => p.status === 'occupied').length;
+    const payments = DB.getPaymentsByLandlord(currentLandlord.id);
+
+    // Sidebar
+    const initial = currentLandlord.name.charAt(0).toUpperCase();
+    document.getElementById('sidebarAvatar').textContent = initial;
+    document.getElementById('sidebarName').textContent   = currentLandlord.name;
+    document.getElementById('topbarSub').textContent     = `Welcome back, ${currentLandlord.name.split(' ')[0]}`;
+
+    // Stats
+    document.getElementById('ovTotalProps').textContent = props.length;
+    document.getElementById('ovVacant').textContent     = vacant;
+    document.getElementById('ovOccupied').textContent   = occupied;
+
+    // Days to next retainer
+    const daysLeft = currentLandlord.nextRetainerDate
+      ? Utils.daysBetween(new Date().toISOString(), currentLandlord.nextRetainerDate)
+      : '—';
+    document.getElementById('ovNextDue').textContent = daysLeft < 0 ? 'Overdue' : daysLeft;
+
+    // Overdue banner
+    document.getElementById('overdueBanner').classList.toggle(
+      'hidden', currentLandlord.status !== 'overdue' && currentLandlord.status !== 'suspended'
+    );
+
+    // Account Status
+    const statusMap = {
+      'active':    { label:'✅ Active',    color:'var(--green)' },
+      'overdue':   { label:'⚠️ Overdue',   color:'var(--gold)' },
+      'suspended': { label:'🚫 Suspended', color:'var(--danger)' },
+      'pending_payment': { label:'⏳ Pending Payment', color:'var(--purple)' }
+    };
+    const sm = statusMap[currentLandlord.status] || statusMap['pending_payment'];
+    document.getElementById('accountStatusContent').innerHTML = `
+      <div style="display:flex;gap:28px;flex-wrap:wrap;font-size:13px">
+        <div><span style="color:var(--text2)">Status</span><br><strong style="color:${sm.color};font-size:16px">${sm.label}</strong></div>
+        <div><span style="color:var(--text2)">Member Since</span><br><strong>${Utils.formatDate(currentLandlord.joinDate)}</strong></div>
+        <div><span style="color:var(--text2)">Last Payment</span><br><strong>${Utils.formatDate(currentLandlord.lastRetainerDate)}</strong></div>
+        <div><span style="color:var(--text2)">Next Retainer</span><br><strong>${Utils.formatDate(currentLandlord.nextRetainerDate)}</strong></div>
+        <div><span style="color:var(--text2)">Total Properties</span><br><strong>${props.length}</strong></div>
+      </div>`;
+
+    // Overview props table (first 5)
+    renderPropsTable('ovPropsTable', props.slice(0, 5));
+
+    // Full props table
+    renderPropsTable('propsTable', props);
+
+    // Billing
+    document.getElementById('billStatusValue').textContent = sm.label;
+    document.getElementById('billStatusValue').style.color = sm.color;
+    document.getElementById('billNextDate').textContent =
+      `Next retainer due: ${Utils.formatDate(currentLandlord.nextRetainerDate)}`;
+
+    // Bill table
+    const billTbody = document.getElementById('billTable');
+    if (payments.length === 0) {
+      billTbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--text2);padding:24px">No payment history</td></tr>`;
+    } else {
+      billTbody.innerHTML = payments.map(p => {
+        const typeLabel = p.type === 'joining_fee' ? 'Joining Fee' : 'Monthly Retainer';
+        const typeColor = p.type === 'joining_fee' ? 'var(--gold)' : 'var(--green)';
+        const statusEl  = p.status === 'success'
+          ? `<span class="pay-status pay-ok">✓ Success</span>`
+          : `<span class="pay-status pay-fail">✗ Failed</span>`;
+        return `<tr>
+          <td><span style="color:${typeColor};font-weight:600">${typeLabel}</span></td>
+          <td><strong>${Utils.formatCurrency(p.amount)}</strong></td>
+          <td>${statusEl}</td>
+          <td style="font-family:monospace;color:var(--gold)">${p.mpesaCode || '—'}</td>
+          <td>${Utils.formatDateTime(p.date)}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    // Profile
+    document.getElementById('profileInfo').innerHTML = `
+      <span style="color:var(--text3)">Name</span><br><strong style="color:var(--text)">${Utils.sanitize(currentLandlord.name)}</strong><br>
+      <span style="color:var(--text3)">Phone</span><br><strong style="color:var(--text)">${Utils.sanitize(currentLandlord.phone)}</strong><br>
+      <span style="color:var(--text3)">Email</span><br><strong style="color:var(--text)">${Utils.sanitize(currentLandlord.email || '—')}</strong><br>
+      <span style="color:var(--text3)">Joined</span><br><strong style="color:var(--text)">${Utils.formatDate(currentLandlord.joinDate)}</strong>`;
+  }
+
+  function renderPropsTable(tbodyId, props) {
+    const tbody = document.getElementById(tbodyId);
+    if (!props.length) {
+      tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--text2);padding:32px">
+        <div style="font-size:32px;margin-bottom:8px">🏠</div>
+        No properties listed yet. <a href="#" onclick="showTab('properties');setTimeout(openAddPropertyModal,100)" style="color:var(--green)">Add your first property →</a>
+      </td></tr>`;
+      return;
+    }
+    tbody.innerHTML = props.map(Listings.renderLandlordRow.bind(Listings)).join('');
+  }
+
+  // ── Tabs ─────────────────────────────────────────────────
+  function showTab(tab) {
+    ['overview','properties','billing','profile'].forEach(t => {
+      document.getElementById(`tab${t.charAt(0).toUpperCase()+t.slice(1)}`).classList.remove('active');
+      const navEl = document.getElementById(`nav${t.charAt(0).toUpperCase()+t.slice(1)}`);
+      if (navEl) navEl.classList.remove('active');
+    });
+    document.getElementById(`tab${tab.charAt(0).toUpperCase()+tab.slice(1)}`).classList.add('active');
+    const navEl = document.getElementById(`nav${tab.charAt(0).toUpperCase()+tab.slice(1)}`);
+    if (navEl) navEl.classList.add('active');
+
+    const titles = { overview:'Dashboard', properties:'My Properties', billing:'Billing', profile:'Profile' };
+    document.getElementById('topbarTitle').textContent = titles[tab] || tab;
+
+    refreshDashboard();
+    // Close sidebar on mobile
+    document.getElementById('sidebar').classList.remove('open');
+  }
+
+  // ── Property CRUD ─────────────────────────────────────────
+  function openAddPropertyModal() {
+    editingPropId = null;
+    document.getElementById('propModalTitle').textContent = '+ Add New Property';
+    document.getElementById('propForm').reset();
+    document.getElementById('propId').value = '';
+    document.getElementById('pContact').value = currentLandlord?.phone || '';
+    clearAmenities();
+    document.getElementById('propModal').classList.add('active');
+  }
+
+  function llEditProp(propId) {
+    editingPropId = propId;
+    const p = DB.getProperty(propId);
+    if (!p) return;
+    document.getElementById('propModalTitle').textContent = '✏ Edit Property';
+    document.getElementById('propId').value      = p.id;
+    document.getElementById('pTitle').value      = p.title;
+    document.getElementById('pType').value       = p.type;
+    document.getElementById('pFloor').value      = p.floor;
+    document.getElementById('pPrice').value      = p.price;
+    document.getElementById('pDeposit').value    = p.deposit;
+    document.getElementById('pBedrooms').value   = p.bedrooms;
+    document.getElementById('pBathrooms').value  = p.bathrooms;
+    document.getElementById('pSqft').value       = p.sqft;
+    document.getElementById('pFurnished').value  = p.furnished ? 'true' : 'false';
+    document.getElementById('pLocation').value   = p.location;
+    document.getElementById('pContact').value    = p.contact;
+    document.getElementById('pDesc').value       = p.description;
+    setAmenities(p.amenities);
+    document.getElementById('propModal').classList.add('active');
+  }
+
+  function closePropModal() {
+    document.getElementById('propModal').classList.remove('active');
+    editingPropId = null;
+  }
+
+  async function saveProp(e) {
+    e.preventDefault();
+    const btn = document.getElementById('savePropBtn');
+    btn.classList.add('btn-loading'); btn.textContent = 'Saving…';
+
+    const data = {
+      title:       document.getElementById('pTitle').value,
+      type:        document.getElementById('pType').value,
+      floor:       document.getElementById('pFloor').value,
+      price:       document.getElementById('pPrice').value,
+      deposit:     document.getElementById('pDeposit').value,
+      bedrooms:    document.getElementById('pBedrooms').value,
+      bathrooms:   document.getElementById('pBathrooms').value,
+      sqft:        document.getElementById('pSqft').value,
+      furnished:   document.getElementById('pFurnished').value,
+      location:    document.getElementById('pLocation').value,
+      contact:     document.getElementById('pContact').value,
+      description: document.getElementById('pDesc').value,
+      amenities:   getSelectedAmenities()
+    };
+
+    await new Promise(r => setTimeout(r, 500));
+
+    let res;
+    if (editingPropId) {
+      res = Listings.update(editingPropId, data);
+    } else {
+      res = Listings.create(currentLandlord.id, data);
+    }
+
+    btn.classList.remove('btn-loading');
+    btn.textContent = 'Save Property';
+
+    if (res.success) {
+      closePropModal();
+      refreshDashboard();
+      Utils.showToast(editingPropId ? 'Property updated!' : '🏠 Property listed!', 'success');
+    } else {
+      Utils.showToast(res.error, 'error');
+    }
+  }
+
+  function llDeleteProp(propId) {
+    if (!confirm('Delete this property listing? This cannot be undone.')) return;
+    Listings.delete(propId);
+    refreshDashboard();
+    Utils.showToast('Property removed.', 'info');
+  }
+
+  function llToggleProp(propId) {
+    const res = Listings.toggleStatus(propId);
+    if (res.success) {
+      refreshDashboard();
+      Utils.showToast(`Marked as ${res.property.status}`, 'success');
+    }
+  }
+
+  // ── Pay Retainer ──────────────────────────────────────────
+  async function payRetainer() {
+    if (!currentLandlord) return;
+    await showMpesaModal('retainer', currentLandlord);
+  }
+
+  // ── Change Password ───────────────────────────────────────
+  function changePassword(e) {
+    e.preventDefault();
+    const res = Auth.changePassword(
+      currentLandlord.id,
+      document.getElementById('cpCurrent').value,
+      document.getElementById('cpNew').value,
+      document.getElementById('cpConfirm').value
+    );
+    if (res.success) {
+      document.getElementById('cpCurrent').value = '';
+      document.getElementById('cpNew').value     = '';
+      document.getElementById('cpConfirm').value = '';
+      Utils.showToast('Password updated successfully!', 'success');
+    } else {
+      Utils.showToast(res.error, 'error');
+    }
+  }
+
+  // ── Amenities Grid ────────────────────────────────────────
+  function buildAmenitiesGrid() {
+    const grid = document.getElementById('amenitiesGrid');
+    grid.innerHTML = Listings.AMENITIES.map(a => `
+      <label class="checkbox-item">
+        <input type="checkbox" name="amenity" value="${a}"> ${a}
+      </label>`).join('');
+  }
+
+  function getSelectedAmenities() {
+    return [...document.querySelectorAll('#amenitiesGrid input:checked')].map(cb => cb.value);
+  }
+
+  function clearAmenities() {
+    document.querySelectorAll('#amenitiesGrid input').forEach(cb => cb.checked = false);
+  }
+
+  function setAmenities(list = []) {
+    clearAmenities();
+    document.querySelectorAll('#amenitiesGrid input').forEach(cb => {
+      cb.checked = list.includes(cb.value);
+    });
+  }
+
+  // ── Sidebar Mobile ────────────────────────────────────────
+  function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('open');
+  }
+
+  // ── Modal close on overlay click ──────────────────────────
+  document.getElementById('propModal').addEventListener('click', function(e) {
+    if (e.target === this) closePropModal();
+  });
+</script>
+</body>
+</html>
